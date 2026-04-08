@@ -1,0 +1,51 @@
+name: medical-triage-env
+version: 1.0.0
+description: Emergency department triage simulation with ESI scoring
+author: Antigravity AI
+license: MIT
+
+task: medical_triage
+domain: healthcare
+tags:
+  - healthcare
+  - triage
+  - emergency-medicine
+  - classification
+  - decision-making
+
+observation_space:
+  type: TriageObservation
+  description: Patient presentation with vitals, history, and symptoms
+
+action_space:
+  type: TriageAction
+  description: ESI level assignment with clinical reasoning
+
+reward_range: [0.0, 1.0]
+
+tasks:
+  - id: task1_easy
+    name: Straightforward Emergency
+    difficulty: easy
+    num_cases: 20
+    target_score: 0.85
+    
+  - id: task2_medium
+    name: Ambiguous Presentations
+    difficulty: medium
+    num_cases: 30
+    target_score: 0.70
+    
+  - id: task3_hard
+    name: Complex Multi-Factor
+    difficulty: hard
+    num_cases: 25
+    target_score: 0.60
+
+evaluation:
+  metrics:
+    - accuracy
+    - safety_score
+    - sensitivity_level_1_2
+    - specificity_level_4_5
+    - cohen_kappa
