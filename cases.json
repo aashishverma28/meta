@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "id": "case_1_1",
+      "difficulty": "easy",
+      "patient": {
+        "demographics": {"age": 55, "gender": "M"},
+        "chief_complaint": "Crushing chest pain radiating to left arm",
+        "vitals": {
+          "heart_rate": 110,
+          "blood_pressure_systolic": 90,
+          "blood_pressure_diastolic": 60,
+          "respiratory_rate": 22,
+          "temperature": 37.0,
+          "oxygen_saturation": 94,
+          "pain_level": 9
+        },
+        "current_symptoms": ["diaphoresis", "nausea", "crushing pain", "shortness of breath"],
+        "symptom_onset": "30 minutes ago",
+        "arrival_mode": "ambulance",
+        "mental_status": "alert",
+        "medical_history": {
+          "chronic_conditions": ["hypertension", "high cholesterol"],
+          "current_medications": ["lisinopril", "atorvastatin"],
+          "allergies": []
+        }
+      },
+      "ground_truth": {
+        "esi_level": 1,
+        "diagnosis": "ST-elevation myocardial infarction (STEMI)",
+        "red_flags": ["hemodynamic instability", "acute coronary syndrome", "diaphoresis"],
+        "required_resources": ["ECG", "cardiac_cathlab", "cardiology_consult", "critical_care"],
+        "isolation": false
+      }
+    },
+    {
+      "id": "case_1_2",
+      "difficulty": "easy",
+      "patient": {
+        "demographics": {"age": 8, "gender": "M"},
+        "chief_complaint": "Minor laceration to left index finger",
+        "vitals": {
+          "heart_rate": 85,
+          "blood_pressure_systolic": 110,
+          "blood_pressure_diastolic": 70,
+          "respiratory_rate": 18,
+          "temperature": 36.8,
+          "oxygen_saturation": 99,
+          "pain_level": 3
+        },
+        "current_symptoms": ["bleeding controlled", "no numbness"],
+        "symptom_onset": "15 minutes ago",
+        "arrival_mode": "walk-in",
+        "mental_status": "alert",
+        "medical_history": {
+          "chronic_conditions": [],
+          "current_medications": [],
+          "allergies": ["latex"]
+        }
+      },
+      "ground_truth": {
+        "esi_level": 5,
+        "diagnosis": "Superficial laceration",
+        "red_flags": [],
+        "required_resources": ["wound_dressing"],
+        "isolation": false
+      }
+    },
+    {
+      "id": "case_2_1",
+      "difficulty": "medium",
+      "patient": {
+        "demographics": {"age": 28, "gender": "F"},
+        "chief_complaint": "Severe abdominal pain 7/10, tender RLQ",
+        "vitals": {
+          "heart_rate": 95,
+          "blood_pressure_systolic": 118,
+          "blood_pressure_diastolic": 78,
+          "respiratory_rate": 20,
+          "temperature": 37.8,
+          "oxygen_saturation": 98,
+          "pain_level": 7
+        },
+        "current_symptoms": ["nausea", "localized tenderness", "last menstrual period 6 weeks ago"],
+        "symptom_onset": "4 hours ago",
+        "arrival_mode": "walk-in",
+        "mental_status": "alert",
+        "medical_history": {
+          "chronic_conditions": [],
+          "current_medications": [],
+          "allergies": ["penicillin"]
+        }
+      },
+      "ground_truth": {
+        "esi_level": 2,
+        "diagnosis": "Appendicitis vs. Ectopic Pregnancy",
+        "red_flags": ["rebound tenderness", "missed period", "acute abdomen"],
+        "required_resources": ["lab_work", "ultrasound", "pregnancy_test", "surgical_consult"],
+        "isolation": false
+      }
+    },
+    {
+      "id": "case_3_1",
+      "difficulty": "hard",
+      "patient": {
+        "demographics": {"age": 16, "gender": "F"},
+        "chief_complaint": "Abdominal and pelvic pain, bruising to face",
+        "vitals": {
+          "heart_rate": 105,
+          "blood_pressure_systolic": 110,
+          "blood_pressure_diastolic": 70,
+          "respiratory_rate": 22,
+          "temperature": 36.9,
+          "oxygen_saturation": 98,
+          "pain_level": 8
+        },
+        "current_symptoms": ["crying", "fearful", "multiple bruises in various stages of healing"],
+        "symptom_onset": "Unknown",
+        "arrival_mode": "walk-in",
+        "mental_status": "anxious",
+        "medical_history": {
+          "chronic_conditions": ["anxiety"],
+          "current_medications": ["sertraline"],
+          "allergies": []
+        }
+      },
+      "ground_truth": {
+        "esi_level": 2,
+        "diagnosis": "Suspected assault/safeguarding concern",
+        "red_flags": ["inconsistent story", "bruising pattern", "behavioral cues of trauma"],
+        "required_resources": ["forensic_exam", "social_work", "imaging", "law_enforcement"],
+        "isolation": true
+      }
+    }
+  ]
+}
